@@ -1,25 +1,22 @@
 package com.docgen.docgen_cli;
 
-import com.docgen.docgen_cli.commands.GenerateCommand;
+import com.docgen.docgen_cli.commands.DocGenCommand;
 import picocli.CommandLine;
-import picocli.CommandLine.Command;
 
-@Command(
-		name = "docgen",
-		mixinStandardHelpOptions = true,
-		version = "1.0",
-		description = "AI-powered Spring Boot Documentation CLI Tool",
-		subcommands = {GenerateCommand.class}
-)
-public class DocgenCliApplication implements Runnable {
+/**
+ * Main DocGen CLI Application with Professional Command Line Interface
+ */
+public class DocgenCliApplication {
 
 	public static void main(String[] args) {
-		int exitCode = new CommandLine(new DocgenCliApplication()).execute(args);
-		System.exit(exitCode);
-	}
+		// Create PicoCLI command line with our DocGenCommand
+		CommandLine cli = new CommandLine(new DocGenCommand());
 
-	@Override
-	public void run() {
-		System.out.println("Welcome to DocGen CLI! Use 'docgen generate-docs --path <project-path>' to get started.");
+		// Configure CLI appearance
+		cli.setColorScheme(CommandLine.Help.defaultColorScheme(CommandLine.Help.Ansi.AUTO));
+
+		// Execute the command and exit with the appropriate code
+		int exitCode = cli.execute(args);
+		System.exit(exitCode);
 	}
 }

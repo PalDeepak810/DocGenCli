@@ -1,2 +1,24 @@
-/mvnw text eol=lf
-*.cmd text eol=crlf
+
+# Auto-detect text files and normalize line endings to LF in repo
+* text=auto eol=lf
+
+# Explicit rules
+*.java      text eol=lf
+*.xml       text eol=lf
+*.md        text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.json      text eol=lf
+*.properties text eol=lf
+*.sh        text eol=lf
+*.bat       text eol=crlf
+
+# Binary files (no line ending changes)
+*.jar       binary
+*.class     binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.pdf       binary
